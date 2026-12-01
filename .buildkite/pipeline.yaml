@@ -1,4 +1,6 @@
 cache: ".buildkite/cache-volume"
+agents:
+  queue: k8s-default
 steps:
   - group: ":nail_care: Quality"
     key: "qc"

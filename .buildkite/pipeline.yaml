@@ -1,4 +1,3 @@
-cache: ".buildkite/cache-volume"
 agents:
   queue: k8s-default
 steps:

@@ -61,7 +61,7 @@ steps:
       - mise#v1.1.6:
           version: 2026.10.17
     env:
-      "CGO_ENABLED": 1
+      "CGO_ENABLED": "0"
   # Contributions arrive as pull requests, and the acceptance and e2e suites
   # write to a real Plain workspace with a real API key. On main they run
   # unattended; on a pull request a maintainer unblocks them by hand.

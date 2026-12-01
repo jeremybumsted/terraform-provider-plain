@@ -46,7 +46,10 @@ steps:
               version: 2026.10.17
 
   - label: ":golang: :building_construction: build"
-    command: mise run build
+    command:
+      - buildkite-agent cache restore --name go
+      - mise run build
+      - buildkite-agent cache save --name go
     key: "build"
     depends_on: "qc"
     plugins:
@@ -54,7 +57,9 @@ steps:
           version: 2026.10.17
 
   - label: ":golang: :test_tube: tests"
-    command: mise run test
+    command:
+      - buildkite-agent cache restore --name go
+      - mise run test
     key: "tests"
     depends_on: "build"
     plugins:

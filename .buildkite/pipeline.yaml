@@ -7,7 +7,8 @@ steps:
       - label: ":golangci-lint: lint"
         command: mise run lint
         plugins:
-          - setup-go#v0.1.0: ~
+          - mise#v1.1.6:
+              version: 2026.10.17
 
       - label: ":eyeglasses: :golang: format"
         command: |
@@ -17,7 +18,8 @@ steps:
             exit 1
           }
         plugins:
-          - setup-go#v0.1.0: ~
+          - mise#v1.1.6:
+              version: 2026.10.17
 
       - label: ":robot_face: generated client is current"
         command: |
@@ -28,7 +30,8 @@ steps:
             exit 1
           }
         plugins:
-          - setup-go#v0.1.0: ~
+          - mise#v1.1.6:
+              version: 2026.10.17
 
       - label: ":book: docs are current"
         command: |
@@ -39,22 +42,24 @@ steps:
             exit 1
           }
         plugins:
-          - setup-go#v0.1.0: ~
+          - mise#v1.1.6:
+              version: 2026.10.17
 
   - label: ":golang: :building_construction: build"
     command: mise run build
     key: "build"
     depends_on: "qc"
     plugins:
-      - setup-go#v0.1.0: ~
+      - mise#v1.1.6:
+          version: 2026.10.17
 
   - label: ":golang: :test_tube: tests"
     command: mise run test
     key: "tests"
     depends_on: "build"
     plugins:
-      - setup-go#v0.1.0: ~
-
+      - mise#v1.1.6:
+          version: 2026.10.17
   # Contributions arrive as pull requests, and the acceptance and e2e suites
   # write to a real Plain workspace with a real API key. On main they run
   # unattended; on a pull request a maintainer unblocks them by hand.
@@ -86,7 +91,8 @@ steps:
     secrets:
       - PLAIN_API_KEY
     plugins:
-      - setup-go#v0.1.0: ~
+      - mise#v1.1.6:
+          version: 2026.10.17
 
   - label: ":terraform: end-to-end tests"
     command: mise run e2e
@@ -98,7 +104,8 @@ steps:
     secrets:
       - PLAIN_API_KEY
     plugins:
-      - setup-go#v0.1.0: ~
+      - mise#v1.1.6:
+          version: 2026.10.17
 
   - wait
 

@@ -1,0 +1,11 @@
+caches:
+  - name: "go"
+    cache_key:
+      - "go"
+      - agent: "os"
+      - agent: "arch"
+        fallback_limit: true
+      - checksum: ["go.mod", "go.sum"]
+    target_paths:
+      - "~/go/pkg/mod"
+      - "~/.cache/go-build"

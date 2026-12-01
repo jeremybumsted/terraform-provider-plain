@@ -4,6 +4,10 @@ golangci-lint = "latest"
 goreleaser = "latest"
 terraform = "latest"
 
+[env]
+GOFLAGS = "-compiler=gccgo"
+GCCGO = "/usr/bin/gccgo"
+
 [tasks.dev-override]
 description = "Write .terraformrc-dev so Terraform uses the locally installed provider"
 run = '''
@@ -52,7 +56,11 @@ run = "golangci-lint run ./..."
 
 [tasks.fmt]
 description = "Format Go and Terraform files"
-run = ["go fmt ./...", "terraform fmt -recursive ./examples", "terraform fmt -recursive ./test"]
+run = [
+  "go fmt ./...",
+  "terraform fmt -recursive ./examples",
+  "terraform fmt -recursive ./test",
+]
 
 [tasks.schema]
 description = "Re-download the Plain GraphQL schema"

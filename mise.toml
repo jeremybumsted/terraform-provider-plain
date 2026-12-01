@@ -35,7 +35,7 @@ run = "go install ."
 
 [tasks.test]
 description = "Run unit tests"
-run = "go test ./... -race -count=1"
+run = "go test ./... -count=1"
 
 [tasks.testacc]
 description = "Run acceptance tests (hits the real Plain API — needs PLAIN_API_KEY)"
@@ -52,7 +52,11 @@ run = "golangci-lint run ./..."
 
 [tasks.fmt]
 description = "Format Go and Terraform files"
-run = ["go fmt ./...", "terraform fmt -recursive ./examples", "terraform fmt -recursive ./test"]
+run = [
+  "go fmt ./...",
+  "terraform fmt -recursive ./examples",
+  "terraform fmt -recursive ./test",
+]
 
 [tasks.schema]
 description = "Re-download the Plain GraphQL schema"

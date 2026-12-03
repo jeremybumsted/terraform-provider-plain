@@ -1,7 +1,7 @@
 agents:
   queue: k8s-default
 steps:
-  - group: ":nail_care: Quality"
+  - group: ":nail_care: Quality :nail_care:"
     key: "qc"
     steps:
       - label: ":golangci-lint: lint"
